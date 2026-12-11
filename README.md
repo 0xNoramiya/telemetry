@@ -51,7 +51,7 @@ in four minutes. Telemetry raises a HIGH alarm, *Liquidity arrest*. The phone
 is locked and asleep. The alarm turns the screen on, opens over the lock
 screen and loops its tone until someone presses Acknowledge.
 
-The animation is that moment, recorded from the emulator screen without edits.
+The animation is that moment, recorded from the emulator screen, uncut and at real speed.
 Everything in it is labelled REPLAY because it happened earlier, not now.
 
 </td>
