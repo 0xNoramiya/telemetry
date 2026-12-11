@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/0xNoramiya/telemetry/releases/latest"><b>Download the APK</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://youtu.be/qfuI82gEpCI"><b>Watch the demo (2:51)</b></a>
+  <a href="https://youtu.be/8vCdNj9aqK8"><b>Watch the demo (2:57)</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="https://telemetry-monitor-xi.vercel.app"><b>Website</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
