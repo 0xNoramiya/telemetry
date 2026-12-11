@@ -172,20 +172,20 @@ Nothing in the app is made up, and anything that is not live says so.
 
 ## Try it
 
-The APK on the [releases page](https://github.com/0xNoramiya/telemetry/releases/latest)
-is an emulator build. It talks to `http://10.0.2.2:8787`, which is how an
-Android emulator reaches the computer it runs on, so it needs the server
-running on that same computer:
+Install the APK from the [releases page](https://github.com/0xNoramiya/telemetry/releases/latest)
+on an Android phone (Android asks once to allow installs from your browser or
+file manager). It talks to the Telemetry server at
+`https://telemetry-monitor.fly.dev`, so there is nothing else to run.
 
-1. Start the server (below) with your CoinGecko key.
-2. Start an x86_64 Android emulator (it was tested on Android 15) and install
-   the APK: `adb install telemetry-0.1.0-emulator.apk`.
-3. Open Telemetry, choose "Observe a wallet without connecting", enter any
-   Solana address, and admit a token. Or tap "Admit a token", find "Play a
-   recording" and pick MAXING to watch the night above happen again.
+1. Open Telemetry and tap "Connect wallet" to sign in with your wallet, or
+   "Observe a wallet without connecting" and paste any Solana address.
+2. Admit a token from the list. Its bed fills with live price, liquidity and
+   order flow.
+3. Or, on the Admit screen, find "Play a recording" and pick MAXING to watch the
+   night above happen again, labelled REPLAY.
 
-A build for a real phone needs the server deployed at an `https://` address;
-see [Build an APK](#build-an-apk).
+The same APK runs on an x86_64 emulator. The deployed server has no Firebase
+account attached, so alarms reach the app only while it is running.
 
 ## Run it from source
 
@@ -301,6 +301,10 @@ Checked by test or against the live services:
   10.61 JUP was quoted by Jupiter, signed in the wallet and landed:
   [2.651902 JUP for 0.505018 USDC](https://solscan.io/tx/3yX15AbX4PYN2y6BkYuyZPfrALL5T7qQcc23WjK2oxjQZ9gF14nvboKiL79f3mCvYimdLrUNb1uNQYccEvVZEKvx)
   on 11 Dec 2026. That take, cut for length, is in the demo film.
+- The released APK against the deployed server at `telemetry-monitor.fly.dev`,
+  in the emulator: sign-in from a fresh install and after disconnecting,
+  observing a wallet, and a replay over the live socket. The server's smoke
+  test also passes against that address.
 
 ## Repository
 

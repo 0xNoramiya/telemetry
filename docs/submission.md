@@ -64,8 +64,8 @@ Everything in the repository was written inside the hackathon window (after
 ## Links
 
 - Repository: https://github.com/0xNoramiya/telemetry
-- APK: https://github.com/0xNoramiya/telemetry/releases/tag/v0.1.0 (emulator build; a phone build needs the deployed server)
-- Backend: <deployed https URL>
+- APK: https://github.com/0xNoramiya/telemetry/releases/tag/v0.1.0 (phone build, runs against the deployed server)
+- Backend: https://telemetry-monitor.fly.dev
 - Demo video (3 minutes or less): https://youtu.be/8vCdNj9aqK8
 - Website: https://telemetry-monitor-xi.vercel.app
 - X: <handles>

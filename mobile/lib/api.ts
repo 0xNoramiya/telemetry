@@ -1,3 +1,4 @@
+import { AppState } from 'react-native'
 import { API_URL } from './config'
 import type {
   Alarm,
@@ -46,20 +47,51 @@ export interface ReplayClip {
   startAtSec: number
 }
 
-async function request<T>(method: string, path: string, token?: string | null, body?: unknown): Promise<T> {
-  let res: Response
-  try {
-    res = await fetch(`${API_URL}${path}`, {
-      method,
-      headers: {
-        accept: 'application/json',
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-        ...(token ? { authorization: `Bearer ${token}` } : {}),
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** Resolves once the app is in the foreground, or after `limitMs` if it never gets there. */
+function foreground(limitMs: number): Promise<void> {
+  if (AppState.currentState === 'active') return Promise.resolve()
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer)
+      subscription.remove()
+      resolve()
+    }
+    const timer = setTimeout(done, limitMs)
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') done()
     })
-  } catch {
-    throw new ApiError('Cannot reach the Telemetry server. Check your connection and try again.', 0)
+  })
+}
+
+// A request made the moment a wallet hands control back can fail before it leaves the phone:
+// Android still counts the app as in the background, and a pooled connection may have been cut
+// while the wallet was on screen. Nothing reached the server, so the request is tried again.
+const RETRY_DELAYS_MS = [400, 1200]
+
+async function request<T>(method: string, path: string, token?: string | null, body?: unknown): Promise<T> {
+  const init: RequestInit = {
+    method,
+    headers: {
+      accept: 'application/json',
+      ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }
+  let res: Response | undefined
+  for (let attempt = 0; !res; attempt++) {
+    try {
+      res = await fetch(`${API_URL}${path}`, init)
+    } catch {
+      const delay = RETRY_DELAYS_MS[attempt]
+      if (delay === undefined) {
+        throw new ApiError('Cannot reach the Telemetry server. Check your connection and try again.', 0)
+      }
+      await foreground(3000)
+      await pause(delay)
+    }
   }
   const json = (await res.json().catch(() => null)) as (T & { error?: string }) | null
   if (!res.ok) throw new ApiError(json?.error ?? `The server answered ${res.status}. Try again.`, res.status)
