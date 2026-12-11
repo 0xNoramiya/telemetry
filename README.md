@@ -294,11 +294,19 @@ Checked by test or against the live services:
   drills at every priority. With the emulator locked by a PIN and asleep, the
   connection held and a HIGH alarm woke the screen and showed over the lock
   screen.
+- Connect, sign-in and the exit swap, with real money on Solana mainnet. In the
+  emulator, Seeker Connect handed off to Solana Mobile's Mobile Wallet Adapter
+  test wallet. The wallet signed Sign In With Solana and the server accepted
+  it. The Admit screen listed what the wallet really held. An exit of 25% of
+  10.61 JUP was quoted by Jupiter, signed in the wallet and landed:
+  [2.651902 JUP for 0.505018 USDC](https://solscan.io/tx/3yX15AbX4PYN2y6BkYuyZPfrALL5T7qQcc23WjK2oxjQZ9gF14nvboKiL79f3mCvYimdLrUNb1uNQYccEvVZEKvx)
+  on 11 Dec 2026. That take, cut for length, is in the demo film.
 
-Not checked yet, because it needs a real phone: wallet sign-in and the exit
-swap in a real wallet, the alarm tones as heard through a speaker, behaviour
-under Doze on battery and under Do Not Disturb, TalkBack, and push delivery
-with the app closed.
+Not checked yet, because it needs a real phone: sign-in and the exit in a
+production wallet (the Seeker's own wallet, Phantom or Solflare) against a
+deployed server, the alarm tones as heard through a speaker, behaviour under
+Doze on battery and under Do Not Disturb, TalkBack, and push delivery with the
+app closed.
 
 ## Repository
 

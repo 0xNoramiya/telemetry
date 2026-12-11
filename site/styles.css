@@ -317,6 +317,8 @@ button { font: inherit; color: inherit; }
 .exit-n { font: 600 18px/1 var(--display); color: var(--ink-faint); }
 .exit-steps b { font: 600 clamp(30px, 3vw, 42px)/1 var(--display); }
 .exit-steps span:last-child { color: var(--ink-dim); font-size: 18px; max-width: 32ch; }
+.exit-proof { max-width: 1440px; margin: 36px auto 0; color: var(--ink-dim); font-size: 18px; }
+.exit-proof a { color: var(--ink); text-underline-offset: 3px; }
 @media (max-width: 860px) { .exit-steps { grid-template-columns: 1fr; } .exit-steps li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(22, 26, 26, 0.16); padding-bottom: 24px; } }
 
 /* ---------- seeker ---------- */
