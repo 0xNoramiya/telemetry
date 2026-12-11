@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telemetry: a bedside monitor for your wallet</title>
+<meta name="description" content="Telemetry is an Android app that watches every token in your Solana wallet with CoinGecko on-chain data and wakes you with a hospital-style alarm when one of them turns.">
+<meta name="theme-color" content="#E7EBE8">
+<link rel="icon" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Telemetry: a bedside monitor for your wallet">
+<meta property="og:description" content="Watches price, pool liquidity and order flow for every token you hold, and sounds a HIGH alarm when a pool is being drained.">
+<meta property="og:image" content="/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/BarlowCondensed_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/assets/fonts/Barlow_400Regular.ttf" as="font" type="font/ttf" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="/styles.css">
+<script src="/assets/data/maxing.js" defer></script>
+<script src="/main.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" data-nav>
+  <a class="nav-brand" href="#top" aria-label="Telemetry, back to top">
+    <img src="/assets/img/favicon.png" alt="" width="28" height="28">
+    <span>Telemetry</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#night">The night</a>
+    <a href="#alarms">Alarms</a>
+    <a href="#film">Film</a>
+    <a href="https://github.com/0xNoramiya/telemetry">GitHub</a>
+  </nav>
+  <a class="btn btn-small" href="https://github.com/0xNoramiya/telemetry/releases/latest">Get the APK</a>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-band" aria-hidden="true">
+    <canvas class="hero-trace" data-hero-trace></canvas>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="status" data-enter="1"><span class="status-dot"></span>Monitoring every token in your wallet</p>
+      <h1 class="wordmark" data-enter="2">Telemetry</h1>
+      <p class="hero-tag" data-enter="3">A bedside monitor for your wallet. It watches price, pool liquidity and order flow all night, and wakes you when one of them turns.</p>
+      <div class="hero-cta" data-enter="4">
+        <a class="btn" href="https://github.com/0xNoramiya/telemetry/releases/latest">Download for Android</a>
+        <a class="btn btn-ghost" href="#film">Watch the film</a>
+      </div>
+      <p class="hero-note" data-enter="5">Version 0.1.0 is an emulator build that runs against your own server. <a href="https://github.com/0xNoramiya/telemetry#try-it">How to run it</a></p>
+    </div>
+    <div class="hero-phone" data-enter="6">
+      <div class="phone phone-lg">
+        <img src="/assets/img/monitor.webp" width="720" height="1600" alt="The Telemetry monitor: SOL, JTO and NEURAWORLD in beds, with a NEURAWORLD haemorrhage replay and two low alarms at the top.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <p class="statement-text">
+    Your tokens trade all night. <span class="dim">Nothing is watching them.</span> A hospital solved this decades ago: nobody watches a patient every second. <span class="ink">A monitor does.</span>
+  </p>
+</section>
+
+<!-- STORY: the MAXING replay, scrubbed by scroll -->
+<section class="story" id="night" data-story>
+  <div class="story-stick" data-story-stick>
+    <div class="story-grid">
+      <div class="story-head">
+        <div class="story-meta">
+          <span class="ticker">MAXING / SOL</span>
+          <span class="stamp">REPLAY</span>
+          <span class="clock" data-clock aria-live="off">17:51:44 UTC</span>
+        </div>
+        <h2 class="story-title">10 December 2026. <span class="dim">A token falls apart while its holders sleep.</span></h2>
+      </div>
+
+      <div class="chart" role="img" aria-label="Chart of the recorded MAXING stream. Price falls 51 percent in 40 seconds around 17:53 UTC. Pool liquidity falls from 25.6 thousand to 11.3 thousand dollars, 56 percent, by 17:56 UTC.">
+        <div class="chart-row">
+          <span class="chart-label">Price</span>
+          <span class="chart-value" data-price>$0.000194</span>
+          <canvas data-chart="p"></canvas>
+        </div>
+        <div class="chart-row">
+          <span class="chart-label">Pool liquidity</span>
+          <span class="chart-value" data-liq>$22.0K</span>
+          <canvas data-chart="r"></canvas>
+        </div>
+        <p class="chart-foot">A real CoinGecko stream, recorded by Telemetry's Sentinel recorder and replayed through the same alarm engine. On-chain data provided by GeckoTerminal. Powered by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>
+      </div>
+
+      <ol class="events" aria-label="Alarms raised">
+        <li class="event event-medium" data-event="62">
+          <span class="mark mark-medium">!!</span>
+          <div>
+            <p class="event-time">17:53:16 UTC, MEDIUM</p>
+            <p class="event-name">Haemorrhage</p>
+            <p class="event-text">Price is down 51% in 40 seconds. A notification.</p>
+          </div>
+        </li>
+        <li class="event event-high" data-event="266">
+          <span class="mark mark-high">!!!</span>
+          <div>
+            <p class="event-time">17:56:40 UTC, HIGH</p>
+            <p class="event-name">Liquidity arrest</p>
+            <p class="event-text">56% of the pool's money was pulled in 4 minutes.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- The HIGH alarm takes over, the way it takes over the lock screen -->
+    <div class="takeover" data-takeover aria-hidden="true">
+      <div class="takeover-copy">
+        <p class="takeover-kicker"><span class="mark mark-inverse">!!!</span> High priority</p>
+        <p class="takeover-title">Liquidity arrest</p>
+        <p class="takeover-text">The phone was locked and asleep. The alarm turned the screen on, opened over the lock screen and kept sounding until someone answered.</p>
+        <button class="btn btn-inverse" type="button" data-sound="high">Hear the HIGH alarm</button>
+        <p class="takeover-note">Recorded from the app on an Android emulator, whose clock was set to UTC+8: 01:56 on the screen is 17:56 UTC.</p>
+      </div>
+      <div class="phone phone-lg takeover-phone">
+        <img src="/assets/img/alarm-maxing.webp" width="720" height="1600" alt="Telemetry's full-screen HIGH alarm: MAXING, Liquidity arrest, labelled REPLAY, with its evidence: main pool liquidity $11.3K now, $25.6K before, 56% lost.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALARMS -->
+<section class="alarms" id="alarms">
+  <div class="section-head">
+    <h2>Ten alarms. Four priorities.</h2>
+    <p>Ranked the way a hospital ranks them, with a colour, a mark, a flash rate and a tone each, so you know how bad it is before you read a word.</p>
+  </div>
+
+  <div class="prio-list">
+    <article class="prio prio-high">
+      <header class="prio-head">
+        <span class="mark mark-high flash-fast">!!!</span>
+        <h3>High</h3>
+        <p>Full screen over the lock screen. Loops until answered.</p>
+        <button class="play" type="button" data-sound="high" aria-label="Play the HIGH alarm tone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Hear it</button>
+      </header>
+      <ul>
+        <li><b>Liquidity arrest</b><span>Pool reserve falls 50% within 5 minutes</span></li>
+        <li><b>Insider dump</b><span>A watched insider wallet sells 2% of supply within 10 minutes</span></li>
+        <li><b>Crash</b><span>Price falls 40% within 5 minutes on heavy selling</span></li>
+      </ul>
+    </article>
+
+    <article class="prio prio-medium">
+      <header class="prio-head">
+        <span class="mark mark-medium flash-slow">!!</span>
+        <h3>Medium</h3>
+        <p>A heads-up notification. Escalates to HIGH if ignored while getting worse.</p>
+        <button class="play" type="button" data-sound="medium" aria-label="Play the MEDIUM alarm tone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Hear it</button>
+      </header>
+      <ul>
+        <li><b>Haemorrhage</b><span>Price falls 20% within 15 minutes</span></li>
+        <li><b>Sell pressure</b><span>Sell volume three times buy volume, twice as many sellers</span></li>
+        <li><b>Security change</b><span>A mint or freeze authority turns on, or the GT score drops 20 points</span></li>
+        <li><b>Concentration rising</b><span>Top 10 holders gain 10 points of supply within an hour</span></li>
+      </ul>
+    </article>
+
+    <article class="prio prio-low">
+      <header class="prio-head">
+        <span class="mark mark-low">!</span>
+        <h3>Low</h3>
+        <p>A notification with a single tone.</p>
+        <button class="play" type="button" data-sound="low" aria-label="Play the LOW alarm tone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Hear it</button>
+      </header>
+      <ul>
+        <li><b>Drift</b><span>Price falls 10% within an hour</span></li>
+        <li><b>Can't exit cleanly</b><span>Your position is more than 5% of the pool</span></li>
+      </ul>
+    </article>
+
+    <article class="prio prio-tech">
+      <header class="prio-head">
+        <span class="mark mark-tech">?</span>
+        <h3>Technical</h3>
+        <p>The monitor has lost its data, and says so instead of showing old numbers.</p>
+        <button class="play" type="button" data-sound="technical" aria-label="Play the TECHNICAL alarm tone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Hear it</button>
+      </header>
+      <ul>
+        <li><b>Leads off</b><span>No data for 3 minutes, or the stream is down</span></li>
+      </ul>
+    </article>
+  </div>
+  <p class="fine">Limits are starting defaults, not financial advice, and every one can be changed per token. The design is modelled on medical alarm practice; Telemetry is not a medical device.</p>
+</section>
+
+<!-- HOLD -->
+<section class="hold">
+  <div class="hold-copy">
+    <h2>It has to hold before it fires.</h2>
+    <p>A one-tick spike should never wake anyone. Each alarm has a limit and a delay: the condition must stay true for the whole delay before anything sounds. Blips that did not last are counted in the alarm burden report, so you can see what the delay saved you from.</p>
+  </div>
+  <figure class="hold-figure">
+    <canvas data-hold role="img" aria-label="Animation: pool liquidity dips under the alarm limit briefly and recovers, so no alarm sounds. Then it falls under the limit and stays there for 15 seconds, and the HIGH alarm fires."></canvas>
+    <figcaption><span class="hold-state" data-hold-state>Watching</span> Liquidity arrest: pool reserve down 50% within 5 minutes, held for 15 seconds.</figcaption>
+  </figure>
+</section>
+
+<!-- SCREENS -->
+<section class="screens" data-screens>
+  <div class="screens-stick">
+    <div class="section-head">
+      <h2>Every number names its feed.</h2>
+      <p>Each bed shows where its data came from and how old it is. Real screens from the app.</p>
+    </div>
+    <div class="screens-track" data-screens-track>
+      <figure><div class="phone"><img src="/assets/img/monitor-maxing.webp" width="720" height="1600" loading="lazy" alt="The monitor during the MAXING replay: a sounding liquidity arrest above Bonk, $WIF and JUP."></div><figcaption><b>Monitor</b>One bed per token, live.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/img/bedside.webp" width="720" height="1600" loading="lazy" alt="Bedside for JTO: price, liquidity and net flow traces, with a can't exit cleanly alarm."></div><figcaption><b>Bedside</b>The full chart for one token.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/img/alarm-neuraworld.webp" width="720" height="1600" loading="lazy" alt="A HIGH alarm for a NEURAWORLD replay, cleared and awaiting acknowledgement, with its evidence."></div><figcaption><b>Latching</b>Stays up until someone has seen it.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/img/limits.webp" width="720" height="1600" loading="lazy" alt="Alarm limits for SOL: liquidity arrest 50% held 15 seconds, insider dump 2%, crash 40%."></div><figcaption><b>Alarm limits</b>Every limit and delay is yours.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/img/settings.webp" width="720" height="1600" loading="lazy" alt="Settings: can this phone wake you? Notifications ready, full-screen alarms ready, battery optimisation needs you."></div><figcaption><b>Can this phone wake you?</b>Checks every setting that could silence it.</figcaption></figure>
+      <figure><div class="phone"><img src="/assets/img/welcome.webp" width="720" height="1600" loading="lazy" alt="Welcome screen: connect a wallet, or observe a wallet without connecting."></div><figcaption><b>Welcome</b>Connect a wallet, or just observe one.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXIT -->
+<section class="exit">
+  <div class="section-head">
+    <h2>The evidence is on the alarm. So is the way out.</h2>
+  </div>
+  <ol class="exit-steps">
+    <li><span class="exit-n">1</span><b>Swap to USDC</b><span>A button on the live alarm, for the token that is bleeding, once your wallet is connected.</span></li>
+    <li><span class="exit-n">2</span><b>Routed by Jupiter</b><span>The quote is checked against CoinGecko's price before you sign, with its price impact shown.</span></li>
+    <li><span class="exit-n">3</span><b>Signed in your own wallet</b><span>Through Mobile Wallet Adapter. Telemetry never holds your keys or your tokens.</span></li>
+  </ol>
+</section>
+
+<!-- SEEKER -->
+<section class="seeker">
+  <canvas class="seeker-trace" data-seeker-trace aria-hidden="true"></canvas>
+  <div class="seeker-inner">
+    <p class="kicker">On Solana Seeker</p>
+    <h2>A Genesis Token opens more.</h2>
+    <div class="seeker-facts">
+      <div><span class="big" data-count="40">40</span><b>beds</b><span>up from five</span></div>
+      <div><span class="big">!!!</span><b>Insider watch</b><span>The dev and top-holder wallets, trade by trade</span></div>
+      <div><span class="big">60s</span><b>Rapid response</b><span>An unanswered HIGH alarm pages a second phone</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="film" id="film">
+  <div class="section-head">
+    <h2>The film.</h2>
+    <p>Two minutes and fifty-one seconds. The phone screens are real recordings of the app.</p>
+  </div>
+  <div class="video" data-video="qfuI82gEpCI">
+    <button class="video-poster" type="button" aria-label="Play the Telemetry demo film">
+      <img src="https://i.ytimg.com/vi/qfuI82gEpCI/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+      <span class="video-play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+    </button>
+  </div>
+</section>
+
+<!-- UNDER THE HOOD -->
+<section class="hood">
+  <div class="section-head">
+    <h2>Under the hood.</h2>
+  </div>
+  <div class="hood-grid">
+    <div>
+      <h3>CoinGecko on-chain WebSocket</h3>
+      <dl>
+        <dt>G1</dt><dd>Price and pool reserve for every admitted token</dd>
+        <dt>G5</dt><dd>Buys, sells and volume, for the order flow trace</dd>
+        <dt>G2</dt><dd>Individual trades, matched against insider wallets</dd>
+        <dt>G4</dt><dd>New pools, for the Sentinel recorder</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>CoinGecko on-chain REST</h3>
+      <dl>
+        <dt>tokens/multi</dt><dd>Prices a wallet's holdings</dd>
+        <dt>tokens/info</dt><dd>Mint and freeze authority, honeypot flag, GT score</dd>
+        <dt>top_holders</dt><dd>The insider watch list</dd>
+        <dt>ohlcv/minute</dt><dd>An hour of history at admission</dd>
+      </dl>
+    </div>
+    <div>
+      <h3>No key in the APK</h3>
+      <p>The app knows one address, the server's. CoinGecko, Jupiter, the RPC node and Firebase are all called from the server, and a credit governor keeps the stream inside a daily budget.</p>
+      <a class="link" href="https://github.com/0xNoramiya/telemetry#how-it-works">Architecture on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="close">
+  <canvas class="close-trace" data-close-trace aria-hidden="true"></canvas>
+  <h2 class="close-title">Go to sleep.</h2>
+  <p class="close-sub">Telemetry is watching.</p>
+  <div class="hero-cta center">
+    <a class="btn" href="https://github.com/0xNoramiya/telemetry/releases/latest">Download for Android</a>
+    <a class="btn btn-ghost" href="https://github.com/0xNoramiya/telemetry">Source on GitHub</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>On-chain data provided by GeckoTerminal. Powered by <a href="https://www.coingecko.com/en/api">CoinGecko API</a>.</p>
+  <p>Built for the Long Tail hackathon (CoinGecko API x Superteam), Seeker Mobile Apps track. MAXING is a replay of a stream recorded on 10 December 2026. Alarm limits are starting defaults, not financial advice. Telemetry is not a medical device.</p>
+  <p><a href="https://github.com/0xNoramiya/telemetry">GitHub</a> <a href="https://github.com/0xNoramiya/telemetry/blob/main/docs/privacy.md">Privacy</a> <a href="https://github.com/0xNoramiya/telemetry/blob/main/LICENSE">MIT licence</a></p>
+</footer>
+
+</body>
+</html>

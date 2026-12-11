@@ -30,3 +30,6 @@ server/data/
 mobile/.agents/
 mobile/.claude/
 mobile/skills-lock.json
+
+# vercel project link
+.vercel/

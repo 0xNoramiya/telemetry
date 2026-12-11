@@ -66,7 +66,8 @@ Everything in the repository was written inside the hackathon window (after
 - Repository: https://github.com/0xNoramiya/telemetry
 - APK: https://github.com/0xNoramiya/telemetry/releases/tag/v0.1.0 (emulator build; a phone build needs the deployed server)
 - Backend: <deployed https URL>
-- Demo video (3 minutes or less): <URL>
+- Demo video (3 minutes or less): https://youtu.be/qfuI82gEpCI
+- Website: https://telemetry-monitor-xi.vercel.app
 - X: <handles>
 
 ## Feedback for CoinGecko (optional field)

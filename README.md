@@ -12,7 +12,9 @@
 <p align="center">
   <a href="https://github.com/0xNoramiya/telemetry/releases/latest"><b>Download the APK</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://github.com/0xNoramiya/telemetry/releases/download/v0.1.0/telemetry-demo.mp4"><b>Watch the demo (2:51)</b></a>
+  <a href="https://youtu.be/qfuI82gEpCI"><b>Watch the demo (2:51)</b></a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://telemetry-monitor-xi.vercel.app"><b>Website</b></a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="docs/alarms.md"><b>The ten alarms</b></a>
 </p>
@@ -307,6 +309,7 @@ with the app closed.
 | `recordings/` | Real CoinGecko streams captured by the Sentinel recorder, and the clips offered for replay. |
 | `docs/` | [Alarms](docs/alarms.md), [architecture](docs/architecture.md), [privacy policy](docs/privacy.md), [dApp Store release steps](docs/dapp-store.md), [submission answers](docs/submission.md). |
 | `scripts/` | Alarm tone and icon generators, and the script that keeps the app's protocol types in step with the server's. |
+| `site/` | The landing page at [telemetry-monitor-xi.vercel.app](https://telemetry-monitor-xi.vercel.app). Static HTML, CSS and JavaScript; deploy it with `vercel deploy` from that folder. |
 
 ## Credits
 
