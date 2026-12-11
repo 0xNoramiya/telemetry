@@ -11,8 +11,8 @@ Telemetry
 ## One-line pitch
 
 A bedside monitor for your wallet: it watches the liquidity, order flow and
-price of every token you hold, and wakes you with a hospital-grade alarm, with
-the exit one tap away, when one of them turns.
+price of every token you hold, and when one of them turns it wakes you with an
+alarm modelled on a hospital monitor's, with the exit one tap away.
 
 ## What role does the CoinGecko API play?
 
@@ -68,7 +68,6 @@ Everything in the repository was written inside the hackathon window (after
 - Backend: https://telemetry-monitor.fly.dev
 - Demo video (3 minutes or less): https://youtu.be/8vCdNj9aqK8
 - Website: https://telemetry-monitor-xi.vercel.app
-- X: <handles>
 
 ## Feedback for CoinGecko (optional field)
 
