@@ -1,0 +1,37 @@
+{
+  "name": "telemetry-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "recorder": "tsx src/recorder/cli.ts",
+    "scan": "tsx src/recorder/scan-cli.ts",
+    "recorder:start": "scripts/recorder.sh start",
+    "recorder:stop": "scripts/recorder.sh stop"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@solana-mobile/skr-genesis-token": "^1.0.1",
+    "@solana/kit": "^8.6.0",
+    "bs58": "^6.0.0",
+    "firebase-admin": "^14.6.0",
+    "hono": "^4.13.24",
+    "tweetnacl": "^1.0.3",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  }
+}

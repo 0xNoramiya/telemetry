@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+google-services.json
+*.keystore
+*.jks
+service-account*.json
+
+# deps / build
+node_modules/
+dist/
+build/
+.expo/
+*.apk
+*.aab
+*.tsbuildinfo
+
+# data
+recordings/*
+!recordings/sample/
+!recordings/README.md
+server/data/
+*.sqlite
+*.sqlite-*
+*.log
+.DS_Store
+
+# agent skills installed by the Solana Mobile template (fetched, not ours)
+mobile/.agents/
+mobile/.claude/
+mobile/skills-lock.json

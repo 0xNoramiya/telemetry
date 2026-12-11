@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'fun.telemetry'
+version = '1.0.0'
+
+android {
+  namespace "telemetry.lockscreen"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}

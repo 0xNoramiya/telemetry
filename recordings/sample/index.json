@@ -1,0 +1,20 @@
+[
+  {
+    "id": "neuraworld-crash",
+    "file": "neuraworld-crash.jsonl",
+    "symbol": "NEURAWORLD",
+    "recordedAt": 1796925840631,
+    "durationSec": 779,
+    "description": "Price falls 61% in 48 seconds, then 54% of the pool's liquidity is pulled within five minutes. The first alarm comes about a minute in, the HIGH alarm after about ten.",
+    "startAtSec": 100
+  },
+  {
+    "id": "maxing-arrest",
+    "file": "maxing-arrest.jsonl",
+    "symbol": "MAXING",
+    "recordedAt": 1796924724568,
+    "durationSec": 1557,
+    "description": "A slide that turns into a pool drain: price halves in 40 seconds, then 56% of the liquidity is pulled. The first alarm comes about a minute in, the HIGH alarm after about four and a half.",
+    "startAtSec": 410
+  }
+]
