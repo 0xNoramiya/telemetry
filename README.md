@@ -189,8 +189,8 @@ see [Build an APK](#build-an-apk).
 
 ## Run it from source
 
-You need Node 22.13 or newer and a CoinGecko Pro API key on a plan with
-WebSocket access (Analyst or above).
+You need Node 22.13 or newer for the server, Node 24 for the app, and a
+CoinGecko Pro API key on a plan with WebSocket access (Analyst or above).
 
 ### Server
 
